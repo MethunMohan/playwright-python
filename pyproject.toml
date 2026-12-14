@@ -18,7 +18,10 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra --strict-markers"
+markers = [
+    "smoke: quick checks of the main user journeys",
+]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "N", "B", "UP", "PT"]
