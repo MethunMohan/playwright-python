@@ -15,6 +15,7 @@ Version 1 is a conventional framework. Later versions will add agentic testing. 
 | Ruff | 0.17.7 | Linter and formatter (PEP 8) |
 | pre-commit | 4.7 or later | Git hooks before each commit |
 | gitleaks | 8.30.0 | Secret scan in each commit |
+| poethepoet | 0.49 or later | Task runner (short names for common commands) |
 
 The `uv.lock` file holds the exact package versions.
 The `.pre-commit-config.yaml` file holds the exact hook versions.
@@ -31,18 +32,30 @@ The `.pre-commit-config.yaml` file holds the exact hook versions.
 If your git configuration sets `core.hooksPath`, step 6 stops with an error.
 In that case, run the hooks manually before each commit (see "Check the code").
 
+## Tasks
+
+The tasks are in `[tool.poe.tasks]` in `pyproject.toml`.
+Run a task with `uv run poe <task>`. Run `uv run poe` to see all tasks.
+
+| Task | Command | What it does |
+|---|---|---|
+| `test` | `pytest` | Runs all tests. |
+| `test-headed` | `pytest --headed` | Runs all tests with a visible browser. |
+| `smoke` | `pytest -m smoke` | Runs only the tests with the `smoke` marker. |
+| `check` | `pre-commit run --all-files` | Runs all hooks on all files. |
+
 ## Run the tests
 
 Run all tests:
 
 ```bash
-uv run pytest
+uv run poe test
 ```
 
 Run the tests with a visible browser:
 
 ```bash
-uv run pytest --headed
+uv run poe test-headed
 ```
 
 ## Check the code
@@ -50,7 +63,7 @@ uv run pytest --headed
 Run all hooks on all files:
 
 ```bash
-uv run pre-commit run --all-files
+uv run poe check
 ```
 
 The hooks do these checks:
@@ -123,6 +136,7 @@ fix(cart): wait for badge with expect
 - **uv**: One tool controls the Python version, the virtual environment and the packages. The lock file gives the same versions on all computers and in CI.
 - **Ruff**: One fast tool does the linting and the formatting. The style is checked by a tool, not in code review.
 - **pre-commit**: The hooks give fast feedback before a commit. CI runs the same configuration, so nobody can skip the checks.
+- **poethepoet**: The tasks are in `pyproject.toml`, like scripts in `package.json`. Poe works on macOS, Linux and Windows.
 - **Chromium only**: The setup is fast. Firefox and WebKit can be added with one option.
 - **All configuration in `pyproject.toml`**: One file holds the project, pytest and Ruff settings.
 
