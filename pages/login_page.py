@@ -9,7 +9,7 @@ class LoginPage:
         self.login_button = page.get_by_role("button", name="Login")
         self.error = page.locator('[data-test="error"]')
 
-    def open(self) -> None:
+    def goto(self) -> None:
         self.page.goto("/")
 
     def log_in(self, username: str, password: str) -> None:
