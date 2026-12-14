@@ -133,16 +133,16 @@ fix(cart): wait for badge with expect
 
 ## Design decisions
 
-- **uv**: One tool controls the Python version, the virtual environment and the packages. The lock file gives the same versions on all computers and in CI.
+- **uv**: One tool controls the Python version, the virtual environment and the packages. The lock file gives the same versions on all computers. CI will use the same lock file (planned).
 - **Ruff**: One fast tool does the linting and the formatting. The style is checked by a tool, not in code review.
-- **pre-commit**: The hooks give fast feedback before a commit. CI runs the same configuration, so nobody can skip the checks.
+- **pre-commit**: The hooks give fast feedback before a commit. CI will run the same configuration, so nobody can skip the checks (planned). Until then, the hooks are the only check.
 - **poethepoet**: The tasks are in `pyproject.toml`, like scripts in `package.json`. Poe works on macOS, Linux and Windows.
 - **Chromium only**: The setup is fast. Firefox and WebKit can be added with one option.
 - **All configuration in `pyproject.toml`**: One file holds the project, pytest and Ruff settings.
 
 ## Roadmap
 
-**Version 1 (current):** UI and API tests, page objects, fixtures, data-driven tests, traces, parallel runs and CI.
+**Version 1 (in progress):** UI and API tests, page objects, fixtures, data-driven tests, traces, parallel runs and CI.
 
 **Version 2 (planned):** agentic testing. A human reviews all agent output.
 
