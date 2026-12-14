@@ -1,14 +1,18 @@
 import re
 
-from playwright.sync_api import Page, expect
+from playwright.sync_api import expect
 
 
-def test_standard_user_can_log_in(page: Page, env) -> None:
-    page.goto("/")
+def test_standard_user_can_log_in(login_page, env) -> None:
+    login_page.log_in(env.username, env.password)
 
-    page.get_by_placeholder("Username").fill(env.username)
-    page.get_by_placeholder("Password").fill(env.password)
-    page.get_by_role("button", name="Login").click()
+    expect(login_page.page).to_have_url(re.compile(r"/inventory\.html$"))
+    expect(login_page.page.locator('[data-test="title"]')).to_have_text("Products")
 
-    expect(page).to_have_url(re.compile(r"/inventory\.html$"))
-    expect(page.locator('[data-test="title"]')).to_have_text("Products")
+
+def test_locked_out_user_sees_error(login_page, env) -> None:
+    login_page.log_in("locked_out_user", env.password)
+
+    expect(login_page.error).to_have_text(
+        "Epic sadface: Sorry, this user has been locked out."
+    )
